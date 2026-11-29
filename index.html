@@ -30,7 +30,7 @@
       <div class="flex items-center justify-between relative z-10">
         <div>
           <div class="flex items-center gap-2">
-            <span class="bg-amber-400 text-emerald-950 text-xs font-bold px-2.5 py-0.5 rounded-full">v1.1</span>
+            <span class="bg-amber-400 text-emerald-950 text-xs font-bold px-2.5 py-0.5 rounded-full">v1.2</span>
             <span class="text-emerald-200 text-xs font-medium">Pendamping Mengaji</span>
           </div>
           <h1 class="text-2xl font-bold tracking-tight mt-1 flex items-center gap-2">
@@ -253,17 +253,17 @@
       <section id="tab-pro" class="tab-content hidden space-y-5">
         
         <!-- Status Paket Saat Ini -->
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+        <div id="status-paket-card" class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
           <div class="flex items-center justify-between">
             <div>
               <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Paket Saat Ini</span>
-              <h2 class="text-lg font-bold text-slate-800 mt-0.5">NgajiKu Gratis (Basic)</h2>
+              <h2 id="nama-paket-aktif" class="text-lg font-bold text-slate-800 mt-0.5">NgajiKu Gratis (Basic)</h2>
             </div>
-            <div class="w-11 h-11 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center">
+            <div id="ikon-paket-aktif" class="w-11 h-11 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center">
               <i class="fa-solid fa-seedling text-lg"></i>
             </div>
           </div>
-          <ul class="mt-3 space-y-2 text-xs text-slate-600 border-t border-slate-200 pt-3">
+          <ul id="list-fitur-aktif" class="mt-3 space-y-2 text-xs text-slate-600 border-t border-slate-200 pt-3">
             <li class="flex items-center gap-2">
               <i class="fa-solid fa-circle-check text-emerald-600"></i> Akses materi Tajwid dasar & Kuis interaktif
             </li>
@@ -277,7 +277,7 @@
         </div>
 
         <!-- Penawaran Upgrade Guru Pro -->
-        <div class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950 text-white rounded-3xl p-5 shadow-lg border-2 border-amber-400 relative overflow-hidden">
+        <div id="penawaran-pro-card" class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950 text-white rounded-3xl p-5 shadow-lg border-2 border-amber-400 relative overflow-hidden">
           <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-amber-400/15 rounded-full blur-2xl"></div>
           
           <div class="inline-flex items-center gap-1.5 bg-amber-400 text-emerald-950 text-xs font-extrabold px-3 py-1 rounded-full mb-3">
@@ -294,7 +294,7 @@
             <span class="text-xs text-emerald-300">/ bulan</span>
           </div>
 
-          <ul class="space-y-2.5 text-xs text-emerald-50 mb-5">
+          <ul class="space-y-2.5 text-xs text-emerald-50 mb-4">
             <li class="flex items-center gap-2.5">
               <i class="fa-solid fa-check text-amber-400"></i> <span><strong>Unlimited Santri</strong> (Tanpa batas 5 santri)</span>
             </li>
@@ -309,11 +309,52 @@
             </li>
           </ul>
 
-          <a href="https://wa.me/6281234567890?text=Assalamu'alaikum%20Admin%20NgajiKu%2C%20saya%20tertarik%20mendaftar%20paket%20*Guru%20Pro*%20(Rp25.000%2Fbulan)."
+          <!-- Info Pembayaran Langsung -->
+          <div class="bg-emerald-950/70 border border-amber-400/40 rounded-2xl p-3.5 mb-4 space-y-2.5">
+            <p class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-wallet"></i> Metode Pembayaran (Rp25.000)
+            </p>
+            
+            <div class="bg-emerald-900/80 rounded-xl p-2.5 flex items-center justify-between border border-emerald-700">
+              <div>
+                <span class="text-[10px] text-emerald-300 block">DANA / GoPay / OVO</span>
+                <span id="nomor-pembayaran" class="text-sm font-bold text-white tracking-wide">085770976376</span>
+                <span class="text-[10px] text-emerald-200 block">a.n. Admin NgajiKu</span>
+              </div>
+              <button type="button" onclick="salinNomorPembayaran()" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-bold px-3 py-1.5 rounded-lg transition shrink-0">
+                <i class="fa-regular fa-copy mr-1"></i> Salin
+              </button>
+            </div>
+
+            <div class="text-[11px] text-emerald-100 space-y-1 pt-1">
+              <p class="font-semibold text-amber-300">Langkah Aktivasi:</p>
+              <p>1. Transfer <strong>Rp25.000</strong> ke nomor di atas.</p>
+              <p>2. Klik <strong>Daftar via WhatsApp</strong> untuk kirim bukti transfer.</p>
+              <p>3. Admin akan membalas dengan <strong>Kode Aktivasi Pro</strong>.</p>
+            </div>
+          </div>
+
+          <a href="https://wa.me/6285770976376?text=Assalamu'alaikum%20Admin%20NgajiKu%2C%20saya%20ingin%20berlangganan%20paket%20*Guru%20Pro*%20(Rp25.000%2Fbulan).%20Berikut%20saya%20lampirkan%20bukti%20pembayarannya."
              target="_blank" rel="noopener noreferrer"
              class="w-full bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
             <i class="fa-brands fa-whatsapp text-lg"></i> Daftar via WhatsApp
           </a>
+        </div>
+
+        <!-- Kotak Aktivasi Kode Pro -->
+        <div id="aktivasi-box" class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <h3 class="font-bold text-emerald-950 text-sm flex items-center gap-2 mb-1">
+            <i class="fa-solid fa-key text-amber-500"></i> Punya Kode Aktivasi Pro?
+          </h3>
+          <p class="text-xs text-slate-500 mb-3">Masukkan kode yang dikirim Admin via WhatsApp untuk membuka kuota Unlimited Santri.</p>
+          
+          <form id="form-aktivasi" class="flex gap-2">
+            <input type="text" id="input-kode-pro" placeholder="Masukkan kode aktivasi..." required
+              class="flex-1 text-sm uppercase bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-emerald-600" />
+            <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shrink-0">
+              Aktifkan
+            </button>
+          </form>
         </div>
 
         <!-- Info Aplikasi -->
@@ -406,7 +447,7 @@
       </button>
 
       <button onclick="gantiTab('pro')" id="nav-pro" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-emerald-700 w-20 relative">
-        <span class="absolute top-0 right-3 w-2 h-2 rounded-full bg-amber-400"></span>
+        <span id="pro-nav-dot" class="absolute top-0 right-3 w-2 h-2 rounded-full bg-amber-400"></span>
         <div class="nav-icon-wrap w-10 h-7 rounded-full flex items-center justify-center transition">
           <i class="fa-solid fa-crown text-sm"></i>
         </div>
