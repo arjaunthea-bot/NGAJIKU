@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NgajiKu - Belajar Tajwid & Setoran Mengaji</title>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Amiri (Tulisan Arab) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome via CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- Wrapper Mobile-First -->
+  <div class="max-w-md mx-auto min-h-screen bg-white shadow-xl flex flex-col relative pb-24">
+    
+    <!-- Header Aplikasi -->
+    <header class="bg-gradient-to-r from-emerald-800 via-emerald-700 to-emerald-800 text-white px-5 pt-6 pb-7 rounded-b-3xl shadow-md relative overflow-hidden">
+      <div class="absolute -right-6 -top-6 w-28 h-28 bg-amber-400/15 rounded-full blur-xl"></div>
+      <div class="flex items-center justify-between relative z-10">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="bg-amber-400 text-emerald-950 text-xs font-bold px-2.5 py-0.5 rounded-full">v1.1</span>
+            <span class="text-emerald-200 text-xs font-medium">Pendamping Mengaji</span>
+          </div>
+          <h1 class="text-2xl font-bold tracking-tight mt-1 flex items-center gap-2">
+            <i class="fa-solid fa-book-quran text-amber-400"></i> NgajiKu
+          </h1>
+        </div>
+        <div class="text-right">
+          <span id="header-badge" class="inline-block bg-emerald-900/70 border border-amber-400/40 text-amber-300 text-xs font-semibold px-3 py-1 rounded-full">
+            Akun Gratis
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 px-4 pt-5">
+
+      <!-- ==================== TAB 1: TAJWID ==================== -->
+      <section id="tab-tajwid" class="tab-content active space-y-6">
+        
+        <!-- Intro Tajwid -->
+        <div class="bg-emerald-50 border border-emerald-200/80 rounded-2xl p-4 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i class="fa-solid fa-mosque text-lg"></i>
+          </div>
+          <div>
+            <h2 class="font-bold text-emerald-950 text-sm">Hukum Nun Sukun & Tanwin</h2>
+            <p class="text-xs text-emerald-700 mt-0.5 leading-relaxed">Ketuk kartu di bawah untuk melihat cara baca, contoh ayat, dan pelafalan suara.</p>
+          </div>
+        </div>
+
+        <!-- Daftar Kartu Tajwid -->
+        <div id="tajwid-list" class="grid grid-cols-1 gap-3">
+          <!-- Kartu dirender lewat script.js -->
+        </div>
+
+        <!-- Kuis Singkat Tajwid -->
+        <div class="bg-white border-2 border-amber-400/50 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-emerald-900 text-base flex items-center gap-2">
+              <i class="fa-solid fa-star text-amber-500"></i> Kuis Kilat Tajwid
+            </h3>
+            <span id="quiz-score-badge" class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">
+              Skor: 0/3
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">Uji pemahamanmu dengan 3 pertanyaan singkat berikut:</p>
+          
+          <div id="quiz-container" class="space-y-4">
+            <!-- Soal kuis dirender lewat script.js -->
+          </div>
+
+          <button onclick="resetQuiz()" class="mt-4 w-full py-2.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-xl transition">
+            <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi Kuis
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ==================== TAB 2: SETORAN ==================== -->
+      <section id="tab-setoran" class="tab-content hidden space-y-6">
+        
+        <!-- Bagian 1: Kelola Santri -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-bold text-emerald-950 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-users text-emerald-600"></i> Data Santri
+            </h2>
+            <span id="santri-counter" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">
+              0 / 5 Santri
+            </span>
+          </div>
+
+          <form id="form-santri" class="flex gap-2">
+            <input type="text" id="input-nama-santri" placeholder="Nama lengkap santri..." required
+              class="flex-1 text-sm bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600" />
+            <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition shadow-sm shrink-0">
+              <i class="fa-solid fa-plus mr-1"></i> Tambah
+            </button>
+          </form>
+
+          <!-- List Santri Terdaftar -->
+          <div id="santri-chips" class="flex flex-wrap gap-2 mt-3">
+            <!-- Daftar badge santri dirender lewat script.js -->
+          </div>
+        </div>
+
+        <!-- Bagian 2: Form Catat Setoran -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <h2 class="font-bold text-emerald-950 text-sm flex items-center gap-2 mb-3.5">
+            <i class="fa-solid fa-pen-to-square text-amber-500"></i> Catat Setoran Hari Ini
+          </h2>
+
+          <form id="form-setoran" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih Santri</label>
+              <select id="select-santri" required
+                class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-600">
+                <option value="">-- Pilih Nama Santri --</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Jilid / Surat</label>
+                <select id="select-bacaan" required
+                  class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-600">
+                  <optgroup label="Buku Iqro">
+                    <option value="Iqro 1">Iqro 1</option>
+                    <option value="Iqro 2">Iqro 2</option>
+                    <option value="Iqro 3">Iqro 3</option>
+                    <option value="Iqro 4">Iqro 4</option>
+                    <option value="Iqro 5">Iqro 5</option>
+                    <option value="Iqro 6">Iqro 6</option>
+                  </optgroup>
+                  <optgroup label="Al-Qur'an (Juz 28)">
+                    <option value="Juz 28 - Al-Mujadilah">Juz 28 - Al-Mujadilah</option>
+                    <option value="Juz 28 - Al-Hasyr">Juz 28 - Al-Hasyr</option>
+                    <option value="Juz 28 - Al-Mumtahanah">Juz 28 - Al-Mumtahanah</option>
+                    <option value="Juz 28 - Ash-Shaff">Juz 28 - Ash-Shaff</option>
+                    <option value="Juz 28 - Al-Jumu'ah">Juz 28 - Al-Jumu'ah</option>
+                    <option value="Juz 28 - Al-Munafiqun">Juz 28 - Al-Munafiqun</option>
+                    <option value="Juz 28 - At-Taghabun">Juz 28 - At-Taghabun</option>
+                    <option value="Juz 28 - Ath-Thalaq">Juz 28 - Ath-Thalaq</option>
+                    <option value="Juz 28 - At-Tahrim">Juz 28 - At-Tahrim</option>
+                  </optgroup>
+                  <optgroup label="Al-Qur'an (Juz 29)">
+                    <option value="Juz 29 - Al-Mulk">Juz 29 - Al-Mulk</option>
+                    <option value="Juz 29 - Al-Qalam">Juz 29 - Al-Qalam</option>
+                    <option value="Juz 29 - Al-Haqqah">Juz 29 - Al-Haqqah</option>
+                    <option value="Juz 29 - Al-Ma'arij">Juz 29 - Al-Ma'arij</option>
+                    <option value="Juz 29 - Nuh">Juz 29 - Nuh</option>
+                    <option value="Juz 29 - Al-Jinn">Juz 29 - Al-Jinn</option>
+                    <option value="Juz 29 - Al-Muzzammil">Juz 29 - Al-Muzzammil</option>
+                    <option value="Juz 29 - Al-Muddatstsir">Juz 29 - Al-Muddatstsir</option>
+                    <option value="Juz 29 - Al-Qiyamah">Juz 29 - Al-Qiyamah</option>
+                    <option value="Juz 29 - Al-Insan">Juz 29 - Al-Insan</option>
+                    <option value="Juz 29 - Al-Mursalat">Juz 29 - Al-Mursalat</option>
+                  </optgroup>
+                  <optgroup label="Al-Qur'an (Juz 30)">
+                    <option value="Juz 30 - An-Naba">Juz 30 - An-Naba</option>
+                    <option value="Juz 30 - An-Nazi'at">Juz 30 - An-Nazi'at</option>
+                    <option value="Juz 30 - 'Abasa">Juz 30 - 'Abasa</option>
+                    <option value="Juz 30 - At-Takwir">Juz 30 - At-Takwir</option>
+                    <option value="Juz 30 - Al-Infithar">Juz 30 - Al-Infithar</option>
+                    <option value="Juz 30 - Al-Muthaffifin">Juz 30 - Al-Muthaffifin</option>
+                    <option value="Juz 30 - Al-Insyiqaq">Juz 30 - Al-Insyiqaq</option>
+                    <option value="Juz 30 - Al-Buruj">Juz 30 - Al-Buruj</option>
+                    <option value="Juz 30 - Ath-Thariq">Juz 30 - Ath-Thariq</option>
+                    <option value="Juz 30 - Al-A'la">Juz 30 - Al-A'la</option>
+                    <option value="Juz 30 - Al-Ghasyiyah">Juz 30 - Al-Ghasyiyah</option>
+                    <option value="Juz 30 - Al-Fajr">Juz 30 - Al-Fajr</option>
+                    <option value="Juz 30 - Surat Pendek (Ad-Dhuha - An-Nas)">Juz 30 - Surat Pendek</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Halaman / Ayat</label>
+                <input type="text" id="input-halaman" placeholder="Cth: Hal. 14 / Ayat 1-10" required
+                  class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-600" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Status Kelancaran</label>
+              <div class="grid grid-cols-3 gap-2">
+                <label class="cursor-pointer">
+                  <input type="radio" name="status-setoran" value="Lancar" class="peer sr-only" checked />
+                  <div class="text-center text-xs font-semibold py-2.5 px-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">
+                    Lancar
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="status-setoran" value="Kurang Lancar" class="peer sr-only" />
+                  <div class="text-center text-xs font-semibold py-2.5 px-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 peer-checked:bg-amber-500 peer-checked:text-white peer-checked:border-amber-500 transition">
+                    Kurang Lancar
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="status-setoran" value="Ulangi" class="peer sr-only" />
+                  <div class="text-center text-xs font-semibold py-2.5 px-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 transition">
+                    Ulangi
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Catatan Guru</label>
+              <textarea id="input-catatan" rows="2" placeholder="Cth: Perhatikan panjang pendek mad dan makhraj huruf..."
+                class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-600"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-gradient-to-r from-emerald-700 to-emerald-600 hover:from-emerald-800 hover:to-emerald-700 text-white font-bold text-sm py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-floppy-disk"></i> Simpan Riwayat Setoran
+            </button>
+          </form>
+        </div>
+
+        <!-- Bagian 3: Riwayat Setoran -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-bold text-emerald-950 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-clock-rotate-left text-emerald-600"></i> Riwayat Setoran Terbaru
+            </h2>
+            <button onclick="hapusSemuaRiwayat()" id="btn-clear-history" class="hidden text-xs text-rose-600 font-semibold hover:underline">
+              Hapus Semua
+            </button>
+          </div>
+
+          <div id="riwayat-list" class="space-y-3">
+            <!-- Daftar kartu riwayat setoran dirender lewat script.js -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== TAB 3: PRO / INFO ==================== -->
+      <section id="tab-pro" class="tab-content hidden space-y-5">
+        
+        <!-- Status Paket Saat Ini -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Paket Saat Ini</span>
+              <h2 class="text-lg font-bold text-slate-800 mt-0.5">NgajiKu Gratis (Basic)</h2>
+            </div>
+            <div class="w-11 h-11 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center">
+              <i class="fa-solid fa-seedling text-lg"></i>
+            </div>
+          </div>
+          <ul class="mt-3 space-y-2 text-xs text-slate-600 border-t border-slate-200 pt-3">
+            <li class="flex items-center gap-2">
+              <i class="fa-solid fa-circle-check text-emerald-600"></i> Akses materi Tajwid dasar & Kuis interaktif
+            </li>
+            <li class="flex items-center gap-2">
+              <i class="fa-solid fa-circle-check text-emerald-600"></i> Kirim laporan mengaji langsung ke WhatsApp wali
+            </li>
+            <li class="flex items-center gap-2 text-amber-700 font-medium">
+              <i class="fa-solid fa-circle-exclamation text-amber-500"></i> Batas maksimal penyimpanan <strong>5 Santri</strong>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Penawaran Upgrade Guru Pro -->
+        <div class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950 text-white rounded-3xl p-5 shadow-lg border-2 border-amber-400 relative overflow-hidden">
+          <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-amber-400/15 rounded-full blur-2xl"></div>
+          
+          <div class="inline-flex items-center gap-1.5 bg-amber-400 text-emerald-950 text-xs font-extrabold px-3 py-1 rounded-full mb-3">
+            <i class="fa-solid fa-crown"></i> REKOMENDASI USTADZ / GURU TPA
+          </div>
+
+          <h3 class="text-xl font-bold text-white">Upgrade ke Guru Pro</h3>
+          <p class="text-emerald-200 text-xs mt-1 leading-relaxed">
+            Kelola seluruh santri di kelas atau TPA Anda tanpa batasan kuota dengan fitur pencatatan lengkap.
+          </p>
+
+          <div class="my-4 bg-emerald-950/60 border border-emerald-700/80 rounded-2xl p-3.5 flex items-baseline gap-1">
+            <span class="text-2xl font-extrabold text-amber-400">Rp25.000</span>
+            <span class="text-xs text-emerald-300">/ bulan</span>
+          </div>
+
+          <ul class="space-y-2.5 text-xs text-emerald-50 mb-5">
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-check text-amber-400"></i> <span><strong>Unlimited Santri</strong> (Tanpa batas 5 santri)</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-check text-amber-400"></i> <span>Export rekap bulanan ke PDF & Excel</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-check text-amber-400"></i> <span>Materi Tajwid Lanjutan (Hukum Mad & Qalqalah)</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-check text-amber-400"></i> <span>Prioritas dukungan teknis via WhatsApp</span>
+            </li>
+          </ul>
+
+          <a href="https://wa.me/6281234567890?text=Assalamu'alaikum%20Admin%20NgajiKu%2C%20saya%20tertarik%20mendaftar%20paket%20*Guru%20Pro*%20(Rp25.000%2Fbulan)."
+             target="_blank" rel="noopener noreferrer"
+             class="w-full bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-lg"></i> Daftar via WhatsApp
+          </a>
+        </div>
+
+        <!-- Info Aplikasi -->
+        <div class="text-center text-xs text-slate-400 pt-2 pb-4">
+          <p class="font-semibold text-slate-500">NgajiKu — Sahabat Belajar & Mengajar Al-Qur'an</p>
+          <p class="mt-0.5">Data tersimpan aman secara lokal di perangkat Anda.</p>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- ==================== MODAL DETAIL TAJWID ==================== -->
+    <div id="tajwid-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-xs p-0 sm:p-4">
+      <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border-t-4 border-amber-400 animate-slide-up">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div>
+            <span id="modal-kategori" class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+              Hukum Tajwid
+            </span>
+            <h3 id="modal-judul" class="text-xl font-bold text-slate-900 mt-1.5">Judul Tajwid</h3>
+          </div>
+          <button onclick="tutupModalTajwid()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Huruf-huruf Tajwid -->
+        <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3 mb-3">
+          <p class="text-xs font-semibold text-amber-900 mb-1">Huruf-hurufnya:</p>
+          <p id="modal-huruf" class="font-arab text-2xl text-right text-emerald-900 font-bold tracking-wide" dir="rtl"></p>
+        </div>
+
+        <!-- Penjelasan -->
+        <p id="modal-penjelasan" class="text-sm text-slate-600 leading-relaxed mb-4"></p>
+
+        <!-- Kotak Contoh Ayat Arab -->
+        <div class="bg-emerald-900 text-white rounded-2xl p-4 mb-4 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-emerald-300 font-medium">Contoh Bacaan:</span>
+            <span id="modal-surat" class="text-[11px] bg-emerald-800 text-amber-300 px-2 py-0.5 rounded-md"></span>
+          </div>
+          
+          <p id="modal-arab" class="font-arab text-3xl text-right leading-loose text-amber-300 my-2" dir="rtl"></p>
+          <p id="modal-latin" class="text-xs italic text-emerald-100 border-t border-emerald-800 pt-2 mt-2"></p>
+        </div>
+
+        <!-- Tombol Putar Suara -->
+        <button id="btn-play-audio" onclick="putarSuaraTajwid()" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-volume-high"></i> <span id="btn-audio-text">Putar Contoh Suara</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL LIMIT SANTRI ==================== -->
+    <div id="limit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+      <div class="bg-white w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl border-2 border-amber-400">
+        <div class="w-14 h-14 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3 text-2xl">
+          <i class="fa-solid fa-crown"></i>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Kuota Santri Penuh (5/5)</h3>
+        <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+          Akun Gratis dibatasi maksimal <strong>5 santri</strong>. Upgrade ke <strong>Guru Pro</strong> untuk mencatat santri tanpa batas!
+        </p>
+        <div class="mt-5 space-y-2">
+          <button onclick="bukaTabProDariModal()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs py-3 rounded-xl transition">
+            Lihat Paket Guru Pro
+          </button>
+          <button onclick="tutupModalLimit()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs py-2.5 rounded-xl transition">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== BOTTOM NAVIGATION ==================== -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-slate-200 px-6 py-2.5 flex justify-between items-center z-40 shadow-[0_-4px_15px_rgba(0,0,0,0.04)]">
+      <button onclick="gantiTab('tajwid')" id="nav-tajwid" class="nav-btn active flex flex-col items-center gap-1 text-emerald-700 w-20">
+        <div class="nav-icon-wrap w-10 h-7 rounded-full flex items-center justify-center bg-emerald-100 transition">
+          <i class="fa-solid fa-book-open text-sm"></i>
+        </div>
+        <span class="text-[11px] font-bold">Tajwid</span>
+      </button>
+
+      <button onclick="gantiTab('setoran')" id="nav-setoran" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-emerald-700 w-20">
+        <div class="nav-icon-wrap w-10 h-7 rounded-full flex items-center justify-center transition">
+          <i class="fa-solid fa-clipboard-check text-sm"></i>
+        </div>
+        <span class="text-[11px] font-semibold">Setoran</span>
+      </button>
+
+      <button onclick="gantiTab('pro')" id="nav-pro" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-emerald-700 w-20 relative">
+        <span class="absolute top-0 right-3 w-2 h-2 rounded-full bg-amber-400"></span>
+        <div class="nav-icon-wrap w-10 h-7 rounded-full flex items-center justify-center transition">
+          <i class="fa-solid fa-crown text-sm"></i>
+        </div>
+        <span class="text-[11px] font-semibold">Pro / Info</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-emerald-950 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg border border-amber-400/50 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <i class="fa-solid fa-circle-check text-amber-400"></i>
+    <span id="toast-msg">Berhasil disimpan!</span>
+  </div>
+
+  <!-- Vanilla JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
